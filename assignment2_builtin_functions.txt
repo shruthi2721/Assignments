@@ -1,0 +1,53 @@
+1. Identify if there are duplicates in Customer table. Don't use customer id to check the duplicates
+select first_name, last_name, email, address_id, store_id, active,
+count(*) as duplicates
+ from sakila.customer
+group by first_name, last_name, email, address_id, store_id, active
+having count(*)>1;
+2. Number of times letter 'a' is repeated in film descriptions
+select
+description, 
+length(lower(description))-length(replace(lower(description),'a','')) as desc_length 
+from sakila.film;
+
+3. Number of times each vowel is repeated in film descriptions 
+select 
+description,
+(length(lower(description))-length(replace(lower(description),'a','')))
++(length(lower(description))-length(replace(lower(description),'e','')))
++(length(lower(description))-length(replace(lower(description),'i','')))
++(length(lower(description))-length(replace(lower(description),'o',''))) 
++(length(lower(description))-length(replace(lower(description),'u','')))
+from sakila.film;
+4. Display the payments made by each customer
+        1. Month wise
+        2. Year wise
+        3. Week wise
+select  customer_id,  sum(amount) as amt,
+month(payment_date) as mon,
+year(payment_date) as year
+from sakila.payment
+group by customer_id, month(payment_date), year(payment_date);
+select  customer_id,  sum(amount) as amt,
+year(payment_date) as year
+from sakila.payment
+group by customer_id, year(payment_date);
+select  customer_id,  sum(amount) as amt,
+year(payment_date) as year,
+week(payment_date) as week_pay
+from sakila.payment
+group by customer_id, year(payment_date), week(payment_date);
+5. Check if any given year is a leap year or not. You need not consider any table from sakila database. Write within the select query with hardcoded date
+select 
+case
+when day(last_day('2027-02-01'))=29
+then 'LEAP YEAR' else 'NOT LEAP YEAR'
+end as result;
+6. Display number of days remaining in the current year from today.
+select
+datediff('2026-12-31',curdate()) as days_remain;
+7. Display quarter number(Q1,Q2,Q3,Q4) for the payment dates from payment table.
+SELECT
+    payment_date,
+    CONCAT('Q', QUARTER(payment_date)) AS quarter
+FROM sakila.payment;
